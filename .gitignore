@@ -1,0 +1,6 @@
+.DS_Store
+.local/
+runtime/
+*.pyc
+__pycache__/
+

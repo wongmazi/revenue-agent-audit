@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run test suites
+        run: |
+          python -m unittest -v action_required.test_producer
+          python -m unittest -v notifier.test_revenue_action_notifier
+          (cd prototypes/opportunity-scoring && python -m unittest -v)
+          python -m unittest -v staging.test_local_maintenance_candidate

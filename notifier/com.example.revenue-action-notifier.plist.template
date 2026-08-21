@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.revenue-action-notifier</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/AUDIT_USER/Library/Application Support/CodexIMessageWatcher/revenue_action_notifier.py</string>
+        <string>--mode</string>
+        <string>send</string>
+        <string>--confirm-send-action-required</string>
+        <string>--sync-main</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/AUDIT_USER/revenue-agent-audit</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StartInterval</key>
+    <integer>60</integer>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>LowPriorityIO</key>
+    <true/>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONDONTWRITEBYTECODE</key>
+        <string>1</string>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/AUDIT_USER/Library/Logs/CodexIMessageWatcher/revenue-action-notifier.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/AUDIT_USER/Library/Logs/CodexIMessageWatcher/revenue-action-notifier.err.log</string>
+</dict>
+</plist>

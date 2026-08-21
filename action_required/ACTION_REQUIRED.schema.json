@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revenue Agent ACTION_REQUIRED event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_type",
+    "action_kind",
+    "requires_account_holder",
+    "channel",
+    "project",
+    "owner_action"
+  ],
+  "anyOf": [
+    {"required": ["opportunity_id"]},
+    {"required": ["issue_id"]},
+    {"required": ["event_id"]}
+  ],
+  "properties": {
+    "event_type": {"const": "ACTION_REQUIRED"},
+    "event_id": {"type": "string", "maxLength": 200},
+    "opportunity_id": {"type": "string", "maxLength": 200},
+    "issue_id": {"type": "string", "maxLength": 200},
+    "action_kind": {
+      "enum": [
+        "login_or_registration",
+        "identity_verification",
+        "submit_bid_or_client_message",
+        "accept_contract",
+        "confirm_quote_or_commitment",
+        "payment_or_withdrawal",
+        "account_holder_only",
+        "test"
+      ]
+    },
+    "requires_account_holder": {"const": true},
+    "channel": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "project": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "link": {"type": "string", "maxLength": 1000},
+    "suggested_quote": {"type": "string", "maxLength": 1000},
+    "estimated_net_profit": {"type": "string", "maxLength": 1000},
+    "risk": {"type": "string", "maxLength": 1000},
+    "owner_action": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "suggested_reply": {"type": "string", "maxLength": 4000},
+    "test": {"type": "boolean"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"action_kind": {"const": "test"}}},
+      "then": {"required": ["test"], "properties": {"test": {"const": true}}}
+    },
+    {
+      "if": {"required": ["test"], "properties": {"test": {"const": true}}},
+      "then": {"properties": {"action_kind": {"const": "test"}}}
+    }
+  ]
+}
